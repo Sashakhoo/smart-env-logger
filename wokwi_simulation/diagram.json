@@ -1,0 +1,408 @@
+{
+  "version": 1,
+  "author": "",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "wokwi-breadboard-half",
+      "id": "bb",
+      "top": 0,
+      "left": 0,
+      "attrs": {}
+    },
+    {
+      "type": "board-esp32-c3-devkitm-1",
+      "id": "esp",
+      "top": -10,
+      "left": -170,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-led",
+      "id": "ledfan",
+      "top": 9,
+      "left": 11.0,
+      "attrs": {
+        "color": "green",
+        "label": "FAN"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r1",
+      "top": 74.15,
+      "left": 26.0,
+      "attrs": {
+        "value": "330"
+      }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "ledalarm",
+      "top": 9,
+      "left": 87.8,
+      "attrs": {
+        "color": "red",
+        "label": "ALARM"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r2",
+      "top": 74.15,
+      "left": 102.8,
+      "attrs": {
+        "value": "330"
+      }
+    },
+    {
+      "type": "wokwi-buzzer",
+      "id": "buz",
+      "top": -33,
+      "left": 152.6,
+      "attrs": {
+        "volume": "0.2"
+      }
+    },
+    {
+      "type": "wokwi-potentiometer",
+      "id": "pot",
+      "top": -17.5,
+      "left": 189.0,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-dht22",
+      "id": "dht",
+      "top": 3.3,
+      "left": 251.0,
+      "attrs": {
+        "temperature": "28",
+        "humidity": "65"
+      }
+    },
+    {
+      "type": "board-ssd1306",
+      "id": "oled",
+      "top": 150.14,
+      "left": 122.23,
+      "attrs": {
+        "i2cAddress": "0x3c"
+      }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btnwifi",
+      "top": 215,
+      "left": 10,
+      "attrs": {
+        "color": "blue",
+        "label": "WIFI RESET"
+      }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btnfan",
+      "top": 215,
+      "left": -80,
+      "attrs": {
+        "color": "green",
+        "label": "FAN"
+      }
+    },
+    {
+      "type": "wokwi-text",
+      "id": "t1",
+      "top": -75,
+      "left": 205,
+      "attrs": {
+        "text": "MQ-135 (pot)"
+      }
+    }
+  ],
+  "connections": [
+    [
+      "esp:TX",
+      "$serialMonitor:RX",
+      "",
+      []
+    ],
+    [
+      "esp:RX",
+      "$serialMonitor:TX",
+      "",
+      []
+    ],
+    [
+      "esp:3V3.1",
+      "bb:tp.1",
+      "red",
+      []
+    ],
+    [
+      "esp:GND.1",
+      "bb:tn.1",
+      "black",
+      []
+    ],
+    [
+      "bb:tp.25",
+      "bb:bp.25",
+      "red",
+      []
+    ],
+    [
+      "bb:tn.24",
+      "bb:bn.24",
+      "black",
+      []
+    ],
+    [
+      "ledfan:C",
+      "bb:1t.a",
+      "",
+      []
+    ],
+    [
+      "ledfan:A",
+      "bb:2t.a",
+      "",
+      []
+    ],
+    [
+      "r1:1",
+      "bb:1t.d",
+      "",
+      []
+    ],
+    [
+      "r1:2",
+      "bb:7t.d",
+      "",
+      []
+    ],
+    [
+      "ledalarm:C",
+      "bb:9t.a",
+      "",
+      []
+    ],
+    [
+      "ledalarm:A",
+      "bb:10t.a",
+      "",
+      []
+    ],
+    [
+      "r2:1",
+      "bb:9t.d",
+      "",
+      []
+    ],
+    [
+      "r2:2",
+      "bb:15t.d",
+      "",
+      []
+    ],
+    [
+      "buz:1",
+      "bb:17t.a",
+      "",
+      []
+    ],
+    [
+      "buz:2",
+      "bb:18t.a",
+      "",
+      []
+    ],
+    [
+      "pot:GND",
+      "bb:21t.a",
+      "",
+      []
+    ],
+    [
+      "pot:SIG",
+      "bb:22t.a",
+      "",
+      []
+    ],
+    [
+      "pot:VCC",
+      "bb:23t.a",
+      "",
+      []
+    ],
+    [
+      "dht:VCC",
+      "bb:26b.f",
+      "",
+      []
+    ],
+    [
+      "dht:SDA",
+      "bb:27b.f",
+      "",
+      []
+    ],
+    [
+      "dht:NC",
+      "bb:28b.f",
+      "",
+      []
+    ],
+    [
+      "dht:GND",
+      "bb:29b.f",
+      "",
+      []
+    ],
+    [
+      "oled:GND",
+      "bb:15b.j",
+      "",
+      []
+    ],
+    [
+      "oled:VCC",
+      "bb:16b.j",
+      "",
+      []
+    ],
+    [
+      "oled:SCL",
+      "bb:17b.j",
+      "",
+      []
+    ],
+    [
+      "oled:SDA",
+      "bb:18b.j",
+      "",
+      []
+    ],
+    [
+      "bb:7t.e",
+      "bb:tn.6",
+      "black",
+      []
+    ],
+    [
+      "esp:3",
+      "bb:2t.c",
+      "green",
+      []
+    ],
+    [
+      "bb:15t.e",
+      "bb:tn.13",
+      "black",
+      []
+    ],
+    [
+      "esp:5",
+      "bb:10t.c",
+      "red",
+      []
+    ],
+    [
+      "bb:17t.c",
+      "bb:tn.15",
+      "black",
+      []
+    ],
+    [
+      "esp:1",
+      "bb:18t.c",
+      "orange",
+      []
+    ],
+    [
+      "bb:21t.c",
+      "bb:tn.18",
+      "black",
+      []
+    ],
+    [
+      "bb:23t.c",
+      "bb:tp.20",
+      "red",
+      []
+    ],
+    [
+      "esp:4",
+      "bb:22t.c",
+      "cyan",
+      []
+    ],
+    [
+      "bb:26b.h",
+      "bb:bp.22",
+      "red",
+      []
+    ],
+    [
+      "bb:29b.h",
+      "bb:bn.23",
+      "black",
+      []
+    ],
+    [
+      "esp:10",
+      "bb:27b.h",
+      "yellow",
+      []
+    ],
+    [
+      "bb:15b.g",
+      "bb:bn.12",
+      "black",
+      []
+    ],
+    [
+      "bb:16b.g",
+      "bb:bp.13",
+      "red",
+      []
+    ],
+    [
+      "esp:7",
+      "bb:17b.g",
+      "purple",
+      []
+    ],
+    [
+      "esp:6",
+      "bb:18b.g",
+      "orange",
+      []
+    ],
+    [
+      "esp:0",
+      "btnwifi:1.l",
+      "blue",
+      []
+    ],
+    [
+      "btnwifi:2.r",
+      "bb:bn.3",
+      "black",
+      []
+    ],
+    [
+      "esp:9",
+      "btnfan:1.l",
+      "green",
+      []
+    ],
+    [
+      "btnfan:2.r",
+      "bb:bn.2",
+      "black",
+      []
+    ]
+  ],
+  "dependencies": {}
+}
