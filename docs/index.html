@@ -333,6 +333,8 @@ components/  board · dht22 · oled</pre>
   <h3>OTA &amp; Insights</h3>
   <div class="two">
     <figure class="shot"><img src="images/ota_log.png" alt="OTA log"><figcaption>Boot log: secure MQTT connected, node mapped to the user, and the board subscribes to <code>node/&lt;id&gt;/otaurl</code> and fetches OTA details, so RainMaker OTA jobs reach it.</figcaption></figure>
+    <figure class="shot"><img src="images/insights_wifi.jpg" alt="Insights Wi-Fi metrics"><figcaption>Espressif Insights, node <code>XScFCX6KACWSiCW6KFrnb2</code> (smart_env_logger v1.0.0): Wi-Fi RSSI around -33 dBm, minimum ever RSSI -50 dBm.</figcaption></figure>
+    <figure class="shot"><img src="images/insights_heap.jpg" alt="Insights heap metrics"><figcaption>Espressif Insights heap metrics: free heap steady around 92.3 to 92.8 kB, largest free block 32,768 bytes, no malloc failures, no crashes.</figcaption></figure>
     <figure class="shot"><img src="images/insights_log.png" alt="Insights log"><figcaption>Espressif Insights running: <code>heap_metrics</code> and <code>wifi_metrics</code> (RSSI −37 dBm) are sent to the Insights dashboard.</figcaption></figure>
   </div>
   <p class="lede" style="margin-top:1.2rem">After a power cut or router restart the board reconnects on its own (back-off 1 to 30 s) without stopping the sensor or alarm tasks. The Wi-Fi button forces a fresh handshake.</p>
