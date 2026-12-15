@@ -139,10 +139,10 @@
   <div class="sec-head"><span class="num">01</span><h2>About the project</h2></div>
   <p class="lede">Indoor air can get hot, stuffy or polluted without us noticing – in a bedroom, a classroom, a small office or a server corner. This project makes that visible and acts on it.</p>
   <div class="cards">
-    <div class="card"><div class="ic" style="background:var(--clay-l)">🌡️</div><h4>Measure</h4><p>DHT22 for temperature and humidity, MQ-135 for air quality, every 2 seconds.</p></div>
-    <div class="card"><div class="ic" style="background:var(--sky-l)">☁️</div><h4>Share</h4><p>Live readings in the ESP RainMaker app, from anywhere.</p></div>
-    <div class="card"><div class="ic" style="background:var(--butter-l)">🔔</div><h4>Warn</h4><p>Buzzer, red LED and a push notification when a limit is crossed.</p></div>
-    <div class="card"><div class="ic" style="background:var(--lilac-l)">🗣️</div><h4>Talk</h4><p>Switch the fan or alarm by voice with Google Home.</p></div>
+    <div class="card"><h4>Measure</h4><p>DHT22 for temperature and humidity, MQ-135 for air quality, every 2 seconds.</p></div>
+    <div class="card"><h4>Share</h4><p>Live readings in the ESP RainMaker app, from anywhere.</p></div>
+    <div class="card"><h4>Warn</h4><p>Buzzer, red LED and a push notification when a limit is crossed.</p></div>
+    <div class="card"><h4>Talk</h4><p>Switch the fan or alarm by voice with Google Home.</p></div>
   </div>
 </section>
 
@@ -189,7 +189,7 @@
   </div>
 
   <h3>Wokwi simulation</h3>
-  <figure class="shot"><img src="images/wokwi.jpg" alt="Wokwi breadboard simulation"><figcaption>Wokwi breadboard simulation (ESP32-C3) used to test the firmware before the real build. The potentiometer stands in for the MQ-135. The simulation board is an ESP32-C3 DevKit, so the buzzer and Wi-Fi button use GPIO1 and GPIO0 there; the pins on the real XIAO are in the pin map below. <a href="https://wokwi.com/projects/483497767479797761">Open the simulation on Wokwi →</a></figcaption></figure>
+  <figure class="shot"><img src="images/wokwi.jpg" alt="Wokwi breadboard simulation"><figcaption>Wokwi breadboard simulation (ESP32-C3) used to test the firmware before the real build. The potentiometer stands in for the MQ-135. The simulation board is an ESP32-C3 DevKit, so the buzzer and Wi-Fi button use GPIO1 and GPIO0 there; the pins on the real XIAO are in the pin map below. <a href="https://wokwi.com/projects/483497767479797761">Open the simulation on Wokwi</a></figcaption></figure>
 
   <h3>Wiring diagram</h3>
   <div class="figure">
@@ -207,13 +207,13 @@
       <rect x="740" y="370" width="200" height="70" rx="12"/>
     </g>
     <g fill="#2b2a33" font-size="13">
-      <text x="34" y="66" font-weight="700">MQ-135 (5 V)</text><text x="34" y="88" fill="#7f9ab8" font-size="12">AO → 10k/20k divider → D2</text>
-      <text x="34" y="176" font-weight="700">Fan LED (green)</text><text x="34" y="198" fill="#7f9ab8" font-size="12">D1 → 330 Ω → LED → GND</text>
-      <text x="34" y="276" font-weight="700">Alarm LED (red)</text><text x="34" y="298" fill="#7f9ab8" font-size="12">D3 → 330 Ω → LED → GND</text>
-      <text x="34" y="386" font-weight="700">OLED 0.91" I²C (0x3C)</text><text x="34" y="408" fill="#7f9ab8" font-size="12">SDA → D4 · SCL → D5</text><text x="34" y="428" fill="#7f9ab8" font-size="12">VCC → 3V3 · GND → GND</text>
-      <text x="754" y="66" font-weight="700">DHT22</text><text x="754" y="88" fill="#7f9ab8" font-size="12">DATA → D10, 10k pull-up</text><text x="754" y="106" fill="#7f9ab8" font-size="12">VCC → 3V3 · GND → GND</text>
-      <text x="754" y="276" font-weight="700">Wi-Fi reset button</text><text x="754" y="298" fill="#7f9ab8" font-size="12">D7 → button → GND</text>
-      <text x="754" y="396" font-weight="700">Buzzer + 2N2222</text><text x="754" y="418" fill="#7f9ab8" font-size="12">D6 → 1k → base, buzzer on 5V</text>
+      <text x="34" y="66" font-weight="700">MQ-135 (5 V)</text><text x="34" y="88" fill="#7f9ab8" font-size="12">AO  10k/20k divider  D2</text>
+      <text x="34" y="176" font-weight="700">Fan LED (green)</text><text x="34" y="198" fill="#7f9ab8" font-size="12">D1  330 Ω  LED  GND</text>
+      <text x="34" y="276" font-weight="700">Alarm LED (red)</text><text x="34" y="298" fill="#7f9ab8" font-size="12">D3  330 Ω  LED  GND</text>
+      <text x="34" y="386" font-weight="700">OLED 0.91" I²C (0x3C)</text><text x="34" y="408" fill="#7f9ab8" font-size="12">SDA  D4 · SCL  D5</text><text x="34" y="428" fill="#7f9ab8" font-size="12">VCC  3V3 · GND  GND</text>
+      <text x="754" y="66" font-weight="700">DHT22</text><text x="754" y="88" fill="#7f9ab8" font-size="12">DATA  D10, 10k pull-up</text><text x="754" y="106" fill="#7f9ab8" font-size="12">VCC  3V3 · GND  GND</text>
+      <text x="754" y="276" font-weight="700">Wi-Fi reset button</text><text x="754" y="298" fill="#7f9ab8" font-size="12">D7  button  GND</text>
+      <text x="754" y="396" font-weight="700">Buzzer + 2N2222</text><text x="754" y="418" fill="#7f9ab8" font-size="12">D6  1k  base, buzzer on 5V</text>
     </g>
     <g fill="none" stroke-width="2.4" stroke-linecap="round">
       <path d="M220 75 C300 75 320 256 390 256" stroke="#e8a33d"/>
@@ -335,7 +335,7 @@ components/  board · dht22 · oled</pre>
     <figure class="shot"><img src="images/ota_log.png" alt="OTA log"><figcaption>Boot log: secure MQTT connected, node mapped to the user, and the board subscribes to <code>node/&lt;id&gt;/otaurl</code> and fetches OTA details, so RainMaker OTA jobs reach it.</figcaption></figure>
     <figure class="shot"><img src="images/insights_log.png" alt="Insights log"><figcaption>Espressif Insights running: <code>heap_metrics</code> and <code>wifi_metrics</code> (RSSI −37 dBm) are sent to the Insights dashboard.</figcaption></figure>
   </div>
-  <p class="lede" style="margin-top:1.2rem">After a power cut or router restart the board reconnects on its own (back-off 1 → 30 s) without stopping the sensor or alarm tasks. The Wi-Fi button forces a fresh handshake.</p>
+  <p class="lede" style="margin-top:1.2rem">After a power cut or router restart the board reconnects on its own (back-off 1 to 30 s) without stopping the sensor or alarm tasks. The Wi-Fi button forces a fresh handshake.</p>
 </section>
 
 <!-- RESULTS -->
@@ -376,9 +376,9 @@ components/  board · dht22 · oled</pre>
 <section id="links">
   <div class="sec-head"><span class="num">07</span><h2>Links</h2></div>
   <div class="links">
-    <a class="btn dark" href="https://github.com/Sashakhoo/smart-env-logger">GitHub repository →</a>
-    <a class="btn" href="https://youtu.be/fyWwZgqYHM4">Watch the demo on YouTube →</a>
-    <a class="btn" href="https://wokwi.com/projects/483497767479797761">Wokwi simulation →</a>
+    <a class="btn dark" href="https://github.com/Sashakhoo/smart-env-logger">GitHub repository</a>
+    <a class="btn" href="https://youtu.be/fyWwZgqYHM4">Watch the demo on YouTube</a>
+    <a class="btn" href="https://wokwi.com/projects/483497767479797761">Wokwi simulation</a>
   </div>
 </section>
 
