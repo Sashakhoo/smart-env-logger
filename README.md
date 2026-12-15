@@ -1,4 +1,4 @@
-# Smart Environmental Logger 🌡️💨
+# Smart Environmental Logger
 
 My project for **OBE/IBM 5043 Advanced Embedded Systems** (UTP, Sep 2026).
 
@@ -9,9 +9,9 @@ too hot or the air goes bad, the buzzer goes off and my phone gets a push
 notification. There's also a "fan" I can switch from the app or by just asking
 Google Home.
 
-📄 **Web report:** https://sashakhoo.github.io/smart-env-logger/
-🎥 **Demo video:** https://youtu.be/fyWwZgqYHM4  
-🧪 **Wokwi simulation:** https://wokwi.com/projects/483497767479797761
+**Web report:** https://sashakhoo.github.io/smart-env-logger/  
+**Demo video:** https://youtu.be/fyWwZgqYHM4  
+**Wokwi simulation:** https://wokwi.com/projects/483497767479797761
 
 ---
 
@@ -95,7 +95,7 @@ Tested: compiles with **ESP-IDF v5.3.2 and v6.0.2** for **esp32c3** with no erro
 
 ## Build and flash in VS Code (ESP-IDF extension)
 
-1. **File → Open Folder…** → choose **this folder** (the one with `CMakeLists.txt`).
+1. **File > Open Folder…**, choose **this folder** (the one with `CMakeLists.txt`).
 2. Status bar: set the target to **esp32c3** (already set by `.vscode/settings.json` and `sdkconfig.defaults`).
 3. Click **Build**, then **Flash** (UART), then **Monitor**.
 
@@ -124,7 +124,7 @@ For RainMaker OTA, upload `smart_env_logger.bin` (not the merged one) in the Rai
 
 ## Wokwi simulation
 
-wokwi.com → New Project → **ESP32-C3** → paste `wokwi_simulation/sketch.ino` and `diagram.json` → ▶ Start.
+wokwi.com > New Project > **ESP32-C3**, paste `wokwi_simulation/sketch.ino` and `diagram.json`, then Start.
 Type `status`, `fan on`, `ota` … in the serial monitor.
 
 ## Things that tripped me up
