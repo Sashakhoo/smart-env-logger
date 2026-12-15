@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="520" font-family="Helvetica,Arial" font-size="14">
+<rect width="1100" height="520" fill="#fbfbf8"/>
+<text x="20" y="34" font-size="22" font-weight="bold">FreeRTOS task and inter-task communication</text>
+<defs><marker id="a" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#333"/></marker></defs>
+<g stroke="#333" stroke-width="2">
+<rect x="40" y="90" width="200" height="70" rx="10" fill="#bbdefb"/><rect x="450" y="60" width="200" height="70" rx="10" fill="#bbdefb"/>
+<rect x="450" y="180" width="200" height="70" rx="10" fill="#bbdefb"/><rect x="450" y="300" width="200" height="70" rx="10" fill="#bbdefb"/>
+<rect x="450" y="420" width="200" height="70" rx="10" fill="#bbdefb"/><rect x="40" y="300" width="200" height="70" rx="10" fill="#c8e6c9"/>
+<rect x="40" y="420" width="200" height="70" rx="10" fill="#c8e6c9"/><rect x="860" y="60" width="200" height="70" rx="10" fill="#ffe0b2"/>
+<rect x="860" y="180" width="200" height="70" rx="10" fill="#ffe0b2"/><rect x="860" y="300" width="200" height="70" rx="10" fill="#ffe0b2"/>
+<rect x="860" y="420" width="200" height="70" rx="10" fill="#ffe0b2"/><rect x="40" y="190" width="200" height="70" rx="10" fill="#e1bee7"/>
+</g>
+<g font-weight="bold"><text x="55" y="118">T1 sensor (prio 4)</text><text x="465" y="88">T2 cloud (prio 3)</text><text x="465" y="208">T3 notify (prio 4)</text>
+<text x="465" y="328">T4 control (prio 5)</text><text x="465" y="448">T5 OTA (prio 3)</text><text x="55" y="328">wifi_recovery (6)</text>
+<text x="55" y="448">buttons (6)</text><text x="875" y="88">RainMaker cloud</text><text x="875" y="208">buzzer, LED, push</text>
+<text x="875" y="328">fan LED</text><text x="875" y="448">OLED (display, 2)</text><text x="55" y="218">GPIO ISR</text></g>
+<g font-size="12" fill="#444"><text x="55" y="140">vTaskDelayUntil 2 s</text><text x="465" y="110">waits sample + EVT_CLOUD_UP</text>
+<text x="465" y="230">cooldown 60 s per alert</text><text x="465" y="350">app, Alexa, Google, BOOT</text><text x="465" y="470">RMAKER_OTA_EVENT</text>
+<text x="55" y="350">back-off 1 s..30 s</text><text x="55" y="470">short = re-handshake, 5 s = reset</text><text x="55" y="240">FromISR notification only</text>
+<text x="875" y="110">esp_rmaker_param_update_and_report</text><text x="875" y="230">esp_rmaker_raise_alert</text>
+<text x="875" y="470">ulTaskNotifyTake</text></g>
+<g stroke="#333" stroke-width="2" fill="none" marker-end="url(#a)">
+<line x1="240" y1="110" x2="450" y2="95"/><line x1="240" y1="135" x2="450" y2="210"/><line x1="650" y1="95" x2="860" y2="95"/>
+<line x1="650" y1="215" x2="860" y2="215"/><line x1="860" y1="120" x2="650" y2="330"/><line x1="650" y1="335" x2="860" y2="335"/>
+<line x1="240" y1="450" x2="450" y2="345"/><line x1="860" y1="125" x2="650" y2="450"/><line x1="650" y1="455" x2="860" y2="455"/>
+<line x1="140" y1="260" x2="140" y2="420"/><line x1="140" y1="420" x2="140" y2="370"/></g>
+<g font-size="12" fill="#c62828" font-weight="bold"><text x="300" y="92">g_sample_q (mailbox)</text><text x="300" y="185">g_alert_q</text>
+<text x="700" y="250">write_cb -&gt; g_ctrl_q</text><text x="300" y="410">g_ctrl_q</text><text x="700" y="400">g_ota_q</text>
+<text x="150" y="400">g_sys_events</text><text x="150" y="285">task notify</text></g>
+<text x="300" y="505" font-size="12" fill="#555">Shared state g_state is protected by g_state_mutex. No task waits with a plain blocking delay.</text>
+</svg>
